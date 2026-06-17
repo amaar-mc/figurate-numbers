@@ -1,0 +1,23 @@
+name: Feature Request
+description: Propose a new figurate sequence or API improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Before requesting, check that the sequence is not already covered by `polygonal(n, k)`.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What feature do you want and why?
+    validations:
+      required: true
+
+  - type: textarea
+    id: formula
+    attributes:
+      label: Formula and OEIS reference
+      description: Provide the closed-form formula and the OEIS sequence number if applicable.
+    validations:
+      required: false
