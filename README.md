@@ -1,5 +1,9 @@
 # figurate-numbers
 
+<p align="center">
+  <img src="assets/logo.png" alt="figurate-numbers logo" width="160">
+</p>
+
 Pure-Python library for polygonal and figurate numbers. Zero runtime dependencies.
 
 Provides forward generation, membership testing, and inverse lookup for the full k-gonal family, plus centered hexagonal, star, pronic, and Catalan numbers.
