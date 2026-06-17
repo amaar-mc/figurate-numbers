@@ -5,15 +5,24 @@ from hypothesis import strategies as st
 
 from figurate_numbers import (
     catalan,
+    centered_hexagonal,
+    centered_polygonal,
     hexagonal,
     inverse_polygonal,
+    inverse_square_pyramidal,
+    inverse_tetrahedral,
     inverse_triangular,
+    is_centered_polygonal,
     is_hexagonal,
     is_polygonal,
+    is_square_pyramidal,
+    is_tetrahedral,
     is_triangular,
     pentagonal,
     polygonal,
     square,
+    square_pyramidal,
+    tetrahedral,
     triangular,
 )
 
@@ -85,3 +94,33 @@ def test_catalan_positive(n: int) -> None:
 @given(n=st.integers(min_value=1, max_value=50))
 def test_catalan_monotone(n: int) -> None:
     assert catalan(n + 1) > catalan(n)
+
+
+@given(n=st.integers(min_value=1, max_value=200))
+def test_tetrahedral_is_tetrahedral(n: int) -> None:
+    assert is_tetrahedral(tetrahedral(n)) is True
+
+
+@given(n=st.integers(min_value=1, max_value=200))
+def test_inverse_tetrahedral_round_trip(n: int) -> None:
+    assert inverse_tetrahedral(tetrahedral(n)) == n
+
+
+@given(n=st.integers(min_value=1, max_value=200))
+def test_square_pyramidal_is_square_pyramidal(n: int) -> None:
+    assert is_square_pyramidal(square_pyramidal(n)) is True
+
+
+@given(n=st.integers(min_value=1, max_value=200))
+def test_inverse_square_pyramidal_round_trip(n: int) -> None:
+    assert inverse_square_pyramidal(square_pyramidal(n)) == n
+
+
+@given(n=st.integers(min_value=1, max_value=200), sides=st.integers(min_value=3, max_value=12))
+def test_centered_polygonal_membership(n: int, sides: int) -> None:
+    assert is_centered_polygonal(sides, centered_polygonal(sides, n)) is True
+
+
+@given(n=st.integers(min_value=1, max_value=200))
+def test_centered_polygonal_6_equals_centered_hexagonal(n: int) -> None:
+    assert centered_polygonal(6, n) == centered_hexagonal(n)

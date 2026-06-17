@@ -3,6 +3,7 @@ from __future__ import annotations
 from figurate_numbers.generators import (
     catalan,
     centered_hexagonal,
+    centered_polygonal,
     heptagonal,
     hexagonal,
     octagonal,
@@ -10,42 +11,60 @@ from figurate_numbers.generators import (
     polygonal,
     pronic,
     square,
+    square_pyramidal,
     star,
+    tetrahedral,
     triangular,
 )
-from figurate_numbers.inverse import inverse_polygonal, inverse_triangular
+from figurate_numbers.inverse import (
+    inverse_polygonal,
+    inverse_square_pyramidal,
+    inverse_tetrahedral,
+    inverse_triangular,
+)
 from figurate_numbers.membership import (
+    is_centered_polygonal,
     is_heptagonal,
     is_hexagonal,
     is_octagonal,
     is_pentagonal,
     is_polygonal,
     is_square,
+    is_square_pyramidal,
+    is_tetrahedral,
     is_triangular,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
     "catalan",
     "centered_hexagonal",
+    "centered_polygonal",
     "heptagonal",
     "hexagonal",
     "inverse_polygonal",
+    "inverse_square_pyramidal",
+    "inverse_tetrahedral",
     "inverse_triangular",
+    "is_centered_polygonal",
     "is_heptagonal",
     "is_hexagonal",
     "is_octagonal",
     "is_pentagonal",
     "is_polygonal",
     "is_square",
+    "is_square_pyramidal",
+    "is_tetrahedral",
     "is_triangular",
     "octagonal",
     "pentagonal",
     "polygonal",
     "pronic",
     "square",
+    "square_pyramidal",
     "star",
+    "tetrahedral",
     "triangular",
 ]

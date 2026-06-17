@@ -13,6 +13,11 @@ def _validate_k(k: int) -> None:
         raise ValueError(f"k must be >= 3, got {k}")
 
 
+def _validate_sides(sides: int) -> None:
+    if sides < 3:
+        raise ValueError(f"sides must be >= 3, got {sides}")
+
+
 def triangular(n: int) -> int:
     _validate_n(n)
     return n * (n + 1) // 2
@@ -67,3 +72,24 @@ def star(n: int) -> int:
 def catalan(n: int) -> int:
     _validate_n(n)
     return comb(2 * n, n) // (n + 1)
+
+
+def tetrahedral(n: int) -> int:
+    # A000292: n*(n+1)*(n+2)/6
+    _validate_n(n)
+    return n * (n + 1) * (n + 2) // 6
+
+
+def square_pyramidal(n: int) -> int:
+    # A000330: n*(n+1)*(2*n+1)/6
+    _validate_n(n)
+    return n * (n + 1) * (2 * n + 1) // 6
+
+
+def centered_polygonal(sides: int, n: int) -> int:
+    # A general centered s-gonal number: (sides * n * (n-1)) / 2 + 1
+    # sides=3: centered triangular (A005448); sides=4: centered square (A001844);
+    # sides=6: centered hexagonal (A003215), equal to centered_hexagonal(n).
+    _validate_sides(sides)
+    _validate_n(n)
+    return sides * n * (n - 1) // 2 + 1
