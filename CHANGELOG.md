@@ -16,9 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Centered polygonal membership test: `is_centered_polygonal(sides, value)` (exact integer test via discriminant)
 - `centered_polygonal(6, n) == centered_hexagonal(n)` for all n (tested up to n=200 and via Hypothesis)
 
-### Notes
-
-- PyPI publish is queued behind the new-project quota (429); the built dist passes twine check and will be uploaded once the window clears.
 
 ## [0.1.0] - 2026-06-17
 
